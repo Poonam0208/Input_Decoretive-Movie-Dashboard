@@ -1,0 +1,14 @@
+
+<div class="row" *ngIf="movieArr.length > 0 ; else noMovie">
+    <div 
+    *ngFor="let movie of movieArr; TrackBy : TrackByMovieId"
+    class="col-md-4 mb-4">
+        <app-movie-card [movieObj]="movie"></app-movie-card>
+    </div>
+</div>
+
+<ng-template #noMovie>
+    <p class="alert alert-info">
+        No Movie Data !!!
+    </p>
+</ng-template>
